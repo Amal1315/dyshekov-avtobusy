@@ -1,0 +1,97 @@
+/* Дорожный знак автобусной остановки: синий фон, жёлтая табличка с номером */
+:root {
+  --blue: #0a4fa3;
+  --deep: #083b7a;
+  --plate: #ffd21f;
+  --ink: #14202e;
+  --muted: #596879;
+  --line: #d5dde6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font: 400 16px/1.4 "Golos Text", Verdana, Tahoma, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+button, input, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--plate); outline-offset: 2px; }
+main :focus-visible, dialog :focus-visible { outline-color: var(--blue); }
+
+/* ---------- Фраза с условием ---------- */
+header { background: var(--blue); color: #fff; padding: calc(20px + env(safe-area-inset-top)) 20px 26px; border-radius: 0 0 26px 26px; }
+header > * { max-width: 560px; margin-inline: auto; }
+h1 { font-size: 17px; font-weight: 500; margin-bottom: 14px; }
+.phrase { font-size: 25px; font-weight: 500; line-height: 1.75; }
+.phrase select, .clock {
+  appearance: none;
+  height: 44px;
+  max-width: 100%;
+  vertical-align: middle;
+  border: 0;
+  border-bottom: 3px solid var(--plate);
+  border-radius: 0;
+  background: var(--deep);
+  color: var(--plate);
+  padding: 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color-scheme: dark;
+}
+.clock { display: inline-flex; align-items: center; position: relative; }
+.clock b { font-weight: 700; white-space: nowrap; }
+/* Само поле времени прозрачное и лежит поверх надписи */
+.clock input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 22px; cursor: pointer; }
+.clock:focus-within { outline: 3px solid var(--plate); outline-offset: 2px; }
+#clear { display: block; margin-top: 14px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+#clear[hidden] { display: none; }
+
+/* ---------- Рейсы ---------- */
+main { max-width: 600px; margin: 0 auto; padding: 20px; }
+.above { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.above h2 { font-size: 20px; font-weight: 700; }
+.above select { appearance: none; border: 0; background: none; height: 44px; text-align: right; color: var(--blue); font-size: 16px; text-decoration: underline; text-underline-offset: 4px; }
+#search { width: 100%; height: 46px; margin-top: 6px; border: 1px solid var(--line); border-radius: 23px; padding: 0 18px; font-size: 16px; appearance: none; }
+
+#trips { list-style: none; }
+#trips > li { padding: 20px 0 8px; border-bottom: 1px solid var(--line); }
+#trips .nobody { padding: 40px 0; text-align: center; color: var(--muted); }
+
+.head { display: flex; align-items: center; gap: 12px; }
+.plate { background: var(--plate); border-radius: 5px; padding: 3px 9px; font-weight: 700; min-width: 52px; text-align: center; }
+.head strong { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Дорога от отправления до прибытия */
+.road { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; margin: 14px 0 4px; font-variant-numeric: tabular-nums; }
+.road time { font-size: 29px; font-weight: 500; line-height: 1; }
+.road div { position: relative; text-align: center; font-size: 14px; color: var(--muted); padding-bottom: 10px; }
+.road div::before { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; border-top: 3px solid var(--blue); }
+.road div::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
+.next { font-size: 14px; color: #a13a00; text-align: right; }
+.under { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
+.under span:last-child { display: flex; gap: 18px; }
+.under button { min-height: 44px; color: var(--blue); }
+.under .off { color: #b3261e; }
+
+.wide { width: 100%; height: 54px; margin-top: 22px; border-radius: 27px; background: var(--blue); color: #fff; font-weight: 500; }
+.made { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.made button { min-height: 44px; text-decoration: underline; }
+
+/* ---------- Окно рейса сверху ---------- */
+dialog { width: 100%; max-width: 560px; margin: 0 auto; border: 0; border-radius: 0 0 26px 26px; padding: calc(22px + env(safe-area-inset-top)) 20px 14px; color: var(--ink); }
+dialog::backdrop { background: rgb(8 34 69 / .7); }
+dialog[open] { animation: down .22s ease-out; }
+@keyframes down { from { transform: translateY(-30%); } }
+form { display: grid; gap: 16px; }
+form h2 { font-size: 22px; }
+form label { display: block; min-width: 0; font-size: 14px; color: var(--muted); }
+form input { display: block; width: 100%; min-width: 0; height: 48px; margin-top: 5px; border: 1px solid #9fb0c2; border-radius: 10px; background: #fff; padding: 0 12px; font-size: 17px; color: var(--ink); appearance: none; }
+form input::-webkit-date-and-time-value { text-align: left; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+form .wide { margin-top: 4px; }
+.quiet { min-height: 44px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }

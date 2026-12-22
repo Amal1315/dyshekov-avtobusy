@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Автовокзал</title>
+  <meta name="description" content="Расписание автобусов: как приехать к нужному времени">
+  <meta name="author" content="Дышеков">
+  <meta name="theme-color" content="#0a4fa3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Автовокзал">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Условие задания записано обычной фразой: куда и к какому времени -->
+  <header>
+    <h1>Автовокзал</h1>
+    <p class="phrase">
+      Еду в город
+      <select id="city" aria-label="Пункт назначения"></select>
+      и хочу приехать раньше
+      <span class="clock">
+        <b id="beforeText">любого времени</b>
+        <input id="before" type="time" aria-label="Приехать раньше этого времени">
+      </span>
+    </p>
+    <button type="button" id="clear" hidden>Показать всё расписание</button>
+  </header>
+
+  <main>
+    <div class="above">
+      <h2 id="count"></h2>
+      <select id="sort" aria-label="Сортировка рейсов">
+        <option value="depart">по отправлению</option>
+        <option value="arrive">по прибытию</option>
+        <option value="way">по времени в пути</option>
+      </select>
+    </div>
+    <input id="search" type="search" placeholder="Номер рейса или автобус" aria-label="Поиск рейса">
+    <ol id="trips"></ol>
+    <button type="button" class="wide" id="add">Добавить рейс</button>
+    <p class="made">Приложение сделал Дышеков. <button type="button" id="demo">Вернуть примеры</button></p>
+  </main>
+
+  <dialog id="window">
+    <form id="form">
+      <h2 id="title"></h2>
+      <div class="two">
+        <label>Номер рейса
+          <input name="no" required maxlength="6" autocomplete="off">
+        </label>
+        <label>Тип автобуса
+          <input name="bus" required maxlength="30" list="buses" autocomplete="off">
+          <datalist id="buses"></datalist>
+        </label>
+      </div>
+      <label>Пункт назначения
+        <input name="city" required maxlength="40" autocomplete="off">
+      </label>
+      <div class="two">
+        <label>Отправление
+          <input name="depart" type="time" required>
+        </label>
+        <label>Прибытие
+          <input name="arrive" type="time" required>
+        </label>
+      </div>
+      <button class="wide">Сохранить рейс</button>
+      <button type="button" class="quiet" id="cancel">Отмена</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
